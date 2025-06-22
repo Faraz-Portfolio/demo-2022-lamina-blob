@@ -1316,7 +1316,7 @@ extend({
 const LayerMaterial = /*#__PURE__*/ React.forwardRef(({ children, ...props }, forwardRef) => {
   const ref = React.useRef(null)
   React.useLayoutEffect(() => {
-    ref.current.layers = ref.current.__r3f.objects
+    ref.current.layers = (ref.current ).__r3f.children?.map((l) => l.object)
     ref.current.update()
   }, [children])
   return /*#__PURE__*/ React.createElement(
@@ -1398,3 +1398,4 @@ const Texture = /*#__PURE__*/ React.forwardRef((props, forwardRef) => {
 })
 
 export { Base, Depth, Fresnel, LayerMaterial, Noise, Normals, Texture }
+

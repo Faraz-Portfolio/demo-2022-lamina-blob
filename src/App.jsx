@@ -7,7 +7,7 @@ import {
 } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useControls } from "leva";
-import React, { Suspense, useMemo, useRef } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 import Frame from "./Frame";
 import { Base, Depth, Fresnel, LayerMaterial, Noise } from "./lamina";
@@ -255,7 +255,7 @@ function Orbs() {
   return (
     <>
       {randData.map((d, i) => (
-        <mesh ref={(r) => r && refs.current.push(r)} {...d} key={i}>
+        <mesh key={i} ref={(r) => r && refs.current.push(r)} {...d}>
           <sphereGeometry args={[0.2, 64, 64]} />
           <meshPhysicalMaterial
             transmission={1} //
