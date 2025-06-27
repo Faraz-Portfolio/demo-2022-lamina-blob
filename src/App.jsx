@@ -1,13 +1,13 @@
 import {
+  Bounds,
   ContactShadows,
   Environment,
-  Loader,
   OrbitControls,
   Text,
 } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useControls } from "leva";
-import { Suspense, useMemo, useRef } from "react";
+import { Leva, useControls } from "leva";
+import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import Frame from "./Frame";
 import { Base, Depth, Fresnel, LayerMaterial, Noise } from "./lamina";
@@ -16,7 +16,7 @@ export default function App() {
   const { Controls } = useControls({
     Controls: {
       options: ["Orbit", "Rig"],
-      value: "Rig",
+      value: "Orbit",
     },
   });
 
@@ -26,11 +26,9 @@ export default function App() {
         dpr={[1, 2]}
         camera={{ position: [0, 5, 15], fov: 22, near: 0.001 }}
       >
-        <Suspense fallback={null}>
-          <Bg />
+        <Bg />
+        <Bounds fit observe margin={0.8}>
           <Blob />
-          <Orbs />
-
           <group scale={0.19} rotation={[-Math.PI / 16, -Math.PI / 8, 0]}>
             <Frame />
             <Text position={[0, -7, 0.4]} fontSize={2}>
@@ -38,23 +36,24 @@ export default function App() {
               lamina
             </Text>
           </group>
+        </Bounds>
+        <Orbs />
 
-          {Controls === "Rig" ? <Rig /> : <OrbitControls />}
+        {Controls === "Rig" ? <Rig /> : <OrbitControls />}
 
-          <ContactShadows
-            opacity={1.5}
-            position={[0, -1.85, 0]}
-            scale={10}
-            far={2}
-            blur={3}
-          />
-          <pointLight position={[10, 10, 5]} />
-          <pointLight position={[-10, -10, -5]} color={"purple"} />
-          <ambientLight intensity={0.4} />
-          <Environment preset="sunset" />
-        </Suspense>
+        <ContactShadows
+          opacity={1.5}
+          position={[0, -1.85, 0]}
+          scale={10}
+          far={2}
+          blur={3}
+        />
+        <pointLight position={[10, 10, 5]} />
+        <pointLight position={[-10, -10, -5]} color={"purple"} />
+        <ambientLight intensity={0.4} />
+        <Environment preset="sunset" />
       </Canvas>
-      <Loader />
+      <Leva collapsed titleBar={{ title: "Options" }} />
     </>
   );
 }
